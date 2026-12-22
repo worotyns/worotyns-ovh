@@ -6,3 +6,6 @@
 /more                 /  301
 /more/*               /  301
 /llms.txt             /  301
+
+# Short paths to GitHub: /worotyns/<path> -> github.com/worotyns/<path>
+/worotyns/*           https://github.com/worotyns/:splat 302
