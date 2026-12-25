@@ -5,6 +5,7 @@
   --desk-deep: #dcd1bb;
   --term: #15140f;
   --term-line: #2f2d25;
+  --tree: #3a382e;
   --ink: #e9e2d0;
   --dim: #8a8574;
   --prompt: #9fd3cc;
@@ -36,7 +37,7 @@ html {
 }
 
 body {
-  max-width: 44rem;
+  max-width: 46.5rem;
   margin: max(1.75rem, 14vh) auto 3rem;
   padding: 0 16px;
   font-family: var(--mono);
@@ -104,30 +105,82 @@ a:hover {
   opacity: 0.6;
 }
 
-h1,
-.out {
+h1 {
   margin: 0;
   font-size: inherit;
   font-weight: 400;
   line-height: inherit;
 }
 
-dl.out {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0 1.5rem;
-}
-
-dt {
+.contact {
+  margin: 0.1rem 0 0;
   color: var(--dim);
 }
 
-dt a {
+.contact a {
+  color: var(--ink);
+}
+
+.tree,
+.tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree a {
   font-weight: 700;
 }
 
-dd {
-  margin: 0;
+.tree ul {
+  margin-left: 0.55rem;
+}
+
+.tree ul > li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.tree ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--tree);
+}
+
+.tree ul > li:last-child::before {
+  bottom: auto;
+  height: 0.85em;
+}
+
+.tree ul > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 0.75rem;
+  border-top: 1px solid var(--tree);
+}
+
+.tree .row {
+  display: grid;
+  grid-template-columns: 16ch 1fr;
+  gap: 0 1.5rem;
+}
+
+.tree .date,
+.tree .folder {
+  color: var(--dim);
+}
+
+.tree a.date {
+  font-weight: 400;
+}
+
+.tree a.date:hover {
+  color: var(--hot);
 }
 
 .cursor {
@@ -166,11 +219,19 @@ dd {
     margin: 0 -1rem 1rem;
   }
 
-  dl.out {
+  .tree ul {
+    margin-left: 0.3rem;
+  }
+
+  .tree ul > li {
+    padding-left: 1rem;
+  }
+
+  .tree .row {
     grid-template-columns: 1fr;
   }
 
-  dd {
+  .tree .desc {
     margin-bottom: 0.4rem;
     color: var(--dim);
   }
