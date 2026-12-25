@@ -175,3 +175,7 @@ dd {
     color: var(--dim);
   }
 }
+
+.stroke {
+  text-decoration-line: line-through;
+}
