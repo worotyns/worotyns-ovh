@@ -9,3 +9,5 @@
 
 # Short paths to GitHub: /worotyns/<path> -> github.com/worotyns/<path>
 /worotyns/*           https://github.com/worotyns/:splat 302
+/wdft/*               https://github.com/we-do-fintech/:splat 302
+/we-do-fintech/*      https://github.com/we-do-fintech/:splat 302

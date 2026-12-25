@@ -1,242 +1,49 @@
-/* worotyns.ovh — one page, one terminal window, no framework. */
+/* worotyns.ovh — plain semantic html, no classes. */
 
 :root {
-  --desk: #e6ddcb;
-  --desk-deep: #dcd1bb;
-  --term: #15140f;
-  --term-line: #2f2d25;
-  --tree: #3a382e;
-  --ink: #e9e2d0;
-  --dim: #8a8574;
-  --prompt: #9fd3cc;
-  --hot: #e07a4f;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --desk: #0d0c09;
-    --desk-deep: #0d0c09;
-  }
-}
-
-:root[data-theme="dark"] {
-  --desk: #0d0c09;
-  --desk-deep: #0d0c09;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-  background: linear-gradient(165deg, var(--desk) 0%, var(--desk-deep) 100%) fixed;
+  color-scheme: light dark;
 }
 
 body {
-  max-width: 46.5rem;
-  margin: max(1.75rem, 14vh) auto 3rem;
-  padding: 0 16px;
-  font-family: var(--mono);
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: var(--ink);
-  background: transparent;
-}
-
-a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--dim);
-}
-
-a:hover {
-  color: var(--hot);
-  text-decoration-color: currentColor;
-}
-
-.term {
-  padding: 0 1.6rem 1.4rem;
-  border: 1px solid var(--term-line);
-  border-radius: 8px;
-  background: var(--term);
-  box-shadow: 0 24px 60px -30px rgba(21, 20, 15, 0.6);
-}
-
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 -1.6rem 1.2rem;
-  padding: 0.7rem 1rem;
-  border-bottom: 1px solid var(--term-line);
-  font-size: 0.72rem;
-  color: var(--dim);
-}
-
-.bar i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #3a382e;
-}
-
-.bar span {
-  margin: 0 auto;
-  transform: translateX(-1.5rem);
-}
-
-.cmd {
-  margin: 1.1rem 0 0.25rem;
-}
-
-.cmd:first-of-type {
-  margin-top: 0;
-}
-
-.cmd::before {
-  content: "$ ";
-  color: var(--prompt);
-  opacity: 0.6;
+  max-width: 46rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
 h1 {
-  margin: 0;
-  font-size: inherit;
+  margin: 0 0 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 1.5rem 0 0.3rem;
+  font-size: 1rem;
+}
+
+h3 {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 1rem;
   font-weight: 400;
-  line-height: inherit;
 }
 
-.contact {
-  margin: 0.1rem 0 0;
-  color: var(--dim);
-}
-
-.contact a {
-  color: var(--ink);
-}
-
-.tree,
-.tree ul {
+ul {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tree a {
-  font-weight: 700;
-}
-
-.tree ul {
-  margin-left: 0.55rem;
-}
-
-.tree ul > li {
-  position: relative;
   padding-left: 1.25rem;
 }
 
-.tree ul > li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid var(--tree);
+li {
+  margin: 0.15rem 0;
 }
 
-.tree ul > li:last-child::before {
-  bottom: auto;
-  height: 0.85em;
+a {
+  color: inherit;
+  text-underline-offset: 2px;
 }
 
-.tree ul > li::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.85em;
-  width: 0.75rem;
-  border-top: 1px solid var(--tree);
-}
-
-.tree .row {
-  display: grid;
-  grid-template-columns: 16ch 1fr;
-  gap: 0 1.5rem;
-}
-
-.tree .date,
-.tree .folder {
-  color: var(--dim);
-}
-
-.tree a.date {
-  font-weight: 400;
-}
-
-.tree a.date:hover {
-  color: var(--hot);
-}
-
-.cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1.1em;
-  margin-left: 0.3em;
-  vertical-align: text-bottom;
-  background: var(--ink);
-  animation: blink 1.1s steps(1) infinite;
-}
-
-.cmd > .cursor:only-child {
-  margin-left: 0;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
-}
-
-@media (max-width: 34rem) {
-  body {
-    margin-top: 1rem;
-    font-size: 0.84rem;
-  }
-
-  .term {
-    padding: 0 1rem 1.2rem;
-  }
-
-  .bar {
-    margin: 0 -1rem 1rem;
-  }
-
-  .tree ul {
-    margin-left: 0.3rem;
-  }
-
-  .tree ul > li {
-    padding-left: 1rem;
-  }
-
-  .tree .row {
-    grid-template-columns: 1fr;
-  }
-
-  .tree .desc {
-    margin-bottom: 0.4rem;
-    color: var(--dim);
-  }
-}
-
-.stroke {
-  text-decoration-line: line-through;
+time {
+  color: GrayText;
 }
